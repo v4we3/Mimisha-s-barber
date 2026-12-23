@@ -1,1 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MimIsha Barber Shop</title>
+
+<style>
+:root {
+  --black: #111614;
+  --card: #1a201d;
+  --green: #105936;
+  --yellow: #ffe56b;
+  --blue: #cceefc;
+  --muted: #ded6a1;
+  --line: #475442;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--blue);
+  color: var(--yellow);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--green);
+  padding: 18px;
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a {
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  color: var(--black);
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover, .button:hover {
+  background: #fff1a0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.outline {
+  background: transparent;
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+.outline:hover {
+  color: var(--black);
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+.hero {
+  background: var(--black);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.hero-text {
+  padding: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero small {
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.hero-image {
+  min-height: 280px;
+  background: radial-gradient(
+    circle, #24754a, #111614
+  );
+  display: grid;
+  place-items: center;
+  font-size: 90px;
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.panel {
+  background: var(--black);
+  border-radius: 14px;
+  padding: 25px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+input, select {
+  width: 100%;
+  background: #242d26;
+  color: var(--yellow);
+  border: 1px solid #53604f;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 8px 0 15px;
+  color-scheme: dark;
+}
+
+input::placeholder {
+  color: #b8c19e;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.service {
+  background: var(--card);
+  border: 1px solid #3a4a3e;
+  border-radius: 12px;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+}
+
+.service.selected {
+  border: 2px solid var(--yellow);
+  background: #223227;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-icon {
+  background: #244b34;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 24px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.service h3 {
+  margin-bottom: 5px;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 14px;
+  flex: 1;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-bottom small {
+  color: var(--muted);
+}
+
+.card-bottom button {
+  font-size: 13px;
+  padding: 9px 12px;
+}
+
+.contact {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-link {
+  display: block;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+  border-color: var(--yellow);
+}
+
+.contact-link small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.notice {
+  background: #293323;
+  border: 1px solid #68714b;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.booking {
+  position: sticky;
+  top: 15px;
+}
+
+.payment-options {
+  display: flex;
+  gap: 10px;
+}
+
+.payment-option {
+  flex: 1;
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.payment-option input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--yellow);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.total strong {
+  font-size: 30px;
+}
+
+.wide {
+  width: 100%;
+}
+
+.account {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.account p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--yellow);
+}
+
+.error {
+  color: #ffc1ae;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-content {
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 25px;
+  width: min(100%, 450px);
+  max-height: 85vh;
+  overflow: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header button {
+  padding: 8px 13px;
+}
+
+.history-item {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  line-height: 1.6;
+}
+
+.receipt {
+  background: #293323;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+footer {
+  background: var(--green);
+  text-align: center;
+  padding: 25px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  main {
+    padding: 14px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .booking {
+    position: static;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 110px;
+  }
+
+  .hero-text {
+    padding: 22px;
+  }
+
+  .hero-image {
+    min-height: 125px;
+    height: 125px;
+    margin: 15px 10px 0 0;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 50px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .navbar {
+    gap: 15px;
+  }
+
+  nav {
+    font-size: 14px;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 350px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-options {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+  <div class="navbar">
+
+    <a href="#home" class="brand">
+      ✂ MimIsha
+      <small>BARBER SHOP</small>
+    </a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+      <a href="#reservation">Book</a>
+    </nav>
+
+    <button class="outline"
+            id="loginButton"
+            onclick="openAccount()">
+      Login
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <small>MIMISHA BARBER SHOP</small>
+
+      <h1>
+        Look sharp.<br>
+        Book your cut.
+      </h1>
+
+      <p>
+        Select your service, choose a time
+        and reserve your next visit.
+      </p>
+
+      <a class="button" href="#menu">
+        Explore the menu
+      </a>
+    </div>
+
+    <div class="hero-image">
+      ✂
+      <img src="mimisha.jpg.webp"
+           alt="MimIsha Barber Shop"
+           onerror="this.hidden=true">
+    </div>
+
+  </section>
+
+  <div class="columns">
+
+    <section class="panel" id="menu">
+
+      <h2>Service menu</h2>
+
+      <p class="description">
+        Choose the service that's right for you.
+      </p>
+
+      <input type="search"
+             id="search"
+             placeholder="Search haircut, beard, shower..."
+             aria-label="Search services"
+             oninput="renderServices()">
+
+      <p id="serviceCount"
+         class="description"></p>
+
+      <div class="service-grid"
+           id="serviceGrid">
+      </div>
+
+      <section class="contact" id="contact">
+
+        <h2>Contact us</h2>
+
+        <p class="description">
+          Questions about your appointment?
+          Get in touch.
+        </p>
+
+        <a class="contact-link"
+           href="tel:+12408509980">
+          <small>Phone</small>
+          ☎ (240) 850-9980
+        </a>
+
+        <a class="contact-link"
+           href="mailto:gediyongirma18@yahoo.com">
+          <small>Email</small>
+          ✉ gediyongirma18@yahoo.com
+        </a>
+
+        <a class="button"
+           href="sms:2408509980">
+          Send Message
+        </a>
+
+      </section>
+
+    </section>
+
+    <section class="panel booking"
+             id="reservation">
+
+      <h2>Reservation</h2>
+
+      <div class="notice">
+        Training mode — no real payment
+        or appointment is confirmed.
+      </div>
+
+      <form id="bookingForm">
+
+        <label for="service">
+          Service
+        </label>
+
+        <select id="service"
+                onchange="changeService()">
+        </select>
+
+        <label for="date">
+          Preferred date
+        </label>
+
+        <input type="date"
+               id="date"
+               required>
+
+        <label for="time">
+          Preferred time
+        </label>
+
+        <select id="time" required>
+          <option value="">
+            Select a time
+          </option>
+        </select>
+
+        <div class="account">
+
+          <strong id="accountStatus">
+            Login required
+          </strong>
+
+          <p id="accountEmail">
+            Sign in before checkout.
+          </p>
+
+          <button type="button"
+                  class="outline wide"
+                  id="reservationLogin"
+                  onclick="openAccount()">
+            Demo Login
+          </button>
+
+        </div>
+
+        <h3>Payment method</h3>
+
+        <div class="payment-options">
+
+          <label class="payment-option">
+            <input type="radio"
+                   name="payment"
+                   value="Credit card"
+                   checked>
+            Credit card
+          </label>
+
+          <label class="payment-option">
+            <input type="radio"
+                   name="payment"
+                   value="Debit card">
+            Debit card
+          </label>
+
+        </div>
+
+        <div class="total">
+          <span>Total</span>
+          <strong id="total">$20.00</strong>
+        </div>
+
+        <button type="submit"
+                class="wide"
+                id="checkoutButton">
+          Login to continue
+        </button>
+
+        <p class="message error"
+           id="bookingMessage"></p>
+
+        <p class="description">
+          Secure live card payments require
+          a payment provider and backend.
+          Do not enter real card information.
+        </p>
+
+      </form>
+
+      <div class="receipt"
+           id="receipt"
+           hidden>
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>MimIsha Barber Shop</p>
+  <p>© 2026 MimIsha. All rights reserved.</p>
+</footer>
+
+<div class="modal"
+     id="loginModal"
+     hidden>
+
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2>Customer Login</h2>
+
+      <button onclick="closeModal('loginModal')">
+        ✕
+      </button>
+    </div>
+
+    <p class="description">
+      Training login only.
+      No real account or password is required.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="name">
+        Full name
+      </label>
+
+      <input type="text"
+             id="name"
+             placeholder="Enter your name"
+             required>
+
+      <label for="email">
+        Email address
+      </label>
+
+      <input type="email"
+             id="email"
+             placeholder="Enter your email"
+             required>
+
+      <button type="submit"
+              class="wide">
+        Demo Sign In
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<div class="modal"
+     id="accountModal"
+     hidden>
+
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2>My Account</h2>
+
+      <button onclick="closeModal('accountModal')">
+        ✕
+      </button>
+    </div>
+
+    <p id="customerDetails"></p>
+
+    <h3>Test reservations</h3>
+
+    <div id="history"></div>
+
+    <button class="outline wide"
+            onclick="logout()">
+      Sign Out
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+const services = [
+  {
+    id: "beard",
+    name: "Beard trim",
+    price: 15,
+    duration: "20 min",
+    description: "Shape and tidy your beard.",
+    icon: "🧔"
+  },
+  {
+    id: "hair",
+    name: "Haircut",
+    price: 20,
+    duration: "30 min",
+    description: "A fresh cut, tailored to your style.",
+    icon: "✂"
+  },
+  {
+    id: "both",
+    name: "Hair & beard",
+    price: 35,
+    duration: "50 min",
+    description: "A haircut and beard trim together.",
+    icon: "💈"
+  },
+  {
+    id: "wash",
+    name: "Head shower",
+    price: 10,
+    duration: "15 min",
+    description: "A refreshing head wash.",
+    icon: "💧"
+  }
+];
+
+let selected = "hair";
+let user = null;
+let reservations = [];
+
+function money(amount) {
+  return "$" + amount.toFixed(2);
+}
+
+function localDate() {
+  const date = new Date();
+
+  return date.getFullYear() + "-" +
+    String(date.getMonth() + 1)
+      .padStart(2, "0") + "-" +
+    String(date.getDate())
+      .padStart(2, "0");
+}
+
+function renderServices() {
+
+  const query = document
+    .getElementById("search")
+    .value.toLowerCase().trim();
+
+  const filtered = services.filter(s =>
+    (s.name + " " +
+     s.description + " " +
+     s.price).toLowerCase().includes(query)
+  );
+
+  document.getElementById("serviceCount")
+    .textContent = filtered.length + " services";
+
+  const grid = document
+    .getElementById("serviceGrid");
+
+  grid.innerHTML = "";
+
+  filtered.forEach(service => {
+
+    const card = document.createElement("article");
+
+    card.className = "service" +
+      (selected === service.id ? " selected" : "");
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="service-icon">
+          ${service.icon}
+        </span>
+        <span class="price">
+          $${service.price}
+        </span>
+      </div>
+
+      <h3>${service.name}</h3>
+
+      <p>${service.description}</p>
+
+      <div class="card-bottom">
+
+        <small>◷ ${service.duration}</small>
+
+        <button onclick="chooseService('${service.id}')">
+          ${selected === service.id
+            ? "✓ Selected" : "Select"}
+        </button>
+
+      </div>
+    `;
+
+    grid.appendChild(card);
+
+  });
+
+  if (filtered.length === 0) {
+    grid.textContent = "No matching services.";
+  }
+}
+
+function chooseService(id) {
+
+  selected = id;
+
+  document.getElementById("service")
+    .value = id;
+
+  updatePrice();
+  renderServices();
+
+  document.getElementById("reservation")
+    .scrollIntoView({behavior: "smooth"});
+}
+
+function changeService() {
+
+  selected = document
+    .getElementById("service").value;
+
+  updatePrice();
+  renderServices();
+}
+
+function updatePrice() {
+
+  const service = services.find(
+    s => s.id === selected
+  );
+
+  document.getElementById("total")
+    .textContent = money(service.price);
+
+  document.getElementById("receipt")
+    .hidden = true;
+}
+
+function initialize() {
+
+  const serviceSelect = document
+    .getElementById("service");
+
+  services.forEach(service => {
+
+    const option = document.createElement("option");
+
+    option.value = service.id;
+
+    option.textContent =
+      service.name + " — $" + service.price;
+
+    serviceSelect.appendChild(option);
+
+  });
+
+  serviceSelect.value = selected;
+
+  const date = document.getElementById("date");
+
+  date.min = localDate();
+  date.value = localDate();
+
+  const timeSelect = document
+    .getElementById("time");
+
+  for (let hour = 9; hour <= 17; hour++) {
+
+    for (let minute of [0, 30]) {
+
+      if (hour === 17 && minute === 30) break;
+
+      const option = document
+        .createElement("option");
+
+      const m = String(minute).padStart(2, "0");
+
+      option.value =
+        String(hour).padStart(2, "0") + ":" + m;
+
+      option.textContent =
+        (hour % 12 || 12) + ":" + m +
+        (hour >= 12 ? " PM" : " AM");
+
+      timeSelect.appendChild(option);
+    }
+  }
+
+  renderServices();
+  updatePrice();
+  updateAccount();
+}
+
+function openAccount() {
+
+  if (user) {
+
+    document.getElementById("accountModal")
+      .hidden = false;
+
+    showHistory();
+
+  } else {
+
+    document.getElementById("loginModal")
+      .hidden = false;
+
+  }
+}
+
+function closeModal(id) {
+
+  document.getElementById(id).hidden = true;
+
+}
+
+document.getElementById("loginForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document
+      .getElementById("name").value.trim();
+
+    const email = document
+      .getElementById("email").value.trim();
+
+    if (!name || !email) return;
+
+    user = {
+      name: name,
+      email: email
+    };
+
+    closeModal("loginModal");
+
+    updateAccount();
+
+    document.getElementById("bookingMessage")
+      .textContent = "";
+
+    document.getElementById("reservation")
+      .scrollIntoView({behavior: "smooth"});
+
+});
+
+function updateAccount() {
+
+  document.getElementById("loginButton")
+    .textContent = user ? "My Account" : "Login";
+
+  document.getElementById("accountStatus")
+    .textContent = user
+      ? "Welcome, " + user.name
+      : "Login required";
+
+  document.getElementById("accountEmail")
+    .textContent = user
+      ? user.email
+      : "Sign in before checkout.";
+
+  document.getElementById("reservationLogin")
+    .hidden = Boolean(user);
+
+  document.getElementById("checkoutButton")
+    .textContent = user
+      ? "Complete test checkout"
+      : "Login to continue";
+
+  document.querySelectorAll(
+    'input[name="payment"]'
+  ).forEach(input => {
+    input.disabled = !user;
+  });
+}
+
+function logout() {
+
+  user = null;
+
+  closeModal("accountModal");
+
+  document.getElementById("loginForm").reset();
+
+  document.getElementById("receipt")
+    .hidden = true;
+
+  document.getElementById("bookingMessage")
+    .textContent = "";
+
+  updateAccount();
+}
+
+document.getElementById("bookingForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = document
+      .getElementById("bookingMessage");
+
+    message.textContent = "";
+
+    if (!user) {
+
+      message.textContent =
+        "Please login before checkout.";
+
+      openAccount();
+
+      return;
+    }
+
+    const date = document
+      .getElementById("date").value;
+
+    const time = document
+      .getElementById("time").value;
+
+    if (!date || !time) {
+
+      message.textContent =
+        "Choose your preferred date and time.";
+
+      return;
+    }
+
+    const appointment = new Date(
+      date + "T" + time
+    );
+
+    if (appointment <= new Date()) {
+
+      message.textContent =
+        "Please choose a future date and time.";
+
+      return;
+    }
+
+    const service = services.find(
+      s => s.id === selected
+    );
+
+    const payment = document.querySelector(
+      'input[name="payment"]:checked'
+    ).value;
+
+    const reservation = {
+      email: user.email,
+      service: service.name,
+      date: date,
+      time: time,
+      amount: service.price,
+      payment: payment
+    };
+
+    reservations.push(reservation);
+
+    const receipt = document
+      .getElementById("receipt");
+
+    receipt.hidden = false;
+
+    receipt.innerHTML = "";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = "✓ Test reservation saved";
+
+    receipt.appendChild(heading);
+
+    const details = [
+      "Service: " + reservation.service,
+      "Date: " + reservation.date,
+      "Time: " + reservation.time,
+      "Payment method: " + reservation.payment,
+      "Test total: " + money(reservation.amount),
+      "No money was charged.",
+      "No actual appointment was confirmed."
+    ];
+
+    details.forEach(detail => {
+
+      const p = document.createElement("p");
+
+      p.textContent = detail;
+
+      receipt.appendChild(p);
+
+    });
+
+    receipt.scrollIntoView({
+      behavior: "smooth"
+    });
+
+});
+
+function showHistory() {
+
+  if (!user) return;
+
+  document.getElementById("customerDetails")
+    .textContent = user.name + " — " + user.email;
+
+  const history = document
+    .getElementById("history");
+
+  history.innerHTML = "";
+
+  const customerReservations = reservations
+    .filter(r => r.email === user.email);
+
+  if (customerReservations.length === 0) {
+
+    history.textContent =
+      "No test reservations yet.";
+
+    return;
+  }
+
+  customerReservations.forEach(reservation => {
+
+    const item = document.createElement("div");
+
+    item.className = "history-item";
+
+    item.textContent =
+      reservation.service + " | " +
+      reservation.date + " | " +
+      reservation.time + " | " +
+      money(reservation.amount);
+
+    history.appendChild(item);
+
+  });
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
+
 
